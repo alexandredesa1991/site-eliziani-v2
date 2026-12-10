@@ -39,7 +39,7 @@ export const hero = {
   headlineSerif: 'rotina',
   headlineAfter: ' real.',
   subtitle:
-    'Planos alimentares baseados em ciência, pensados para os seus horários, sua fase de vida e seus objetivos.',
+    'Acompanhamento nutricional baseado em ciência, pensado para os seus horários, sua fase de vida e seus objetivos.',
   primaryCta: 'Agendar minha consulta',
   secondaryCta: 'Ver como funciona',
   portrait: {
