@@ -9,8 +9,8 @@ import {onFrame} from '../lib/scroll';
  * in sequence via strokeDashoffset and drives the rider along getPointAtLength().
  */
 
-const SECTION_VH = 340;
-const WINDOW = [0.06, 0.92] as const;
+const SECTION_VH = 220;
+const WINDOW = [0.05, 0.90] as const;
 
 const NODES = [
   {x: 110, y: 245, label: '01 · ESCUTA'},
