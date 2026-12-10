@@ -7,19 +7,16 @@ import {onFrame} from '../lib/scroll';
 /**
  * Continuous, silky-smooth editorial marquee gallery driven by the page's
  * single rAF loop. Gently decelerates to a pause on hover, supports natural
- * horizontal touch swipe without ever interfering with vertical scrolling,
- * and falls back to a static scrollable strip under prefers-reduced-motion.
+ * horizontal touch swipe without interfering with vertical scrolling, and
+ * falls back to a static scrollable strip under prefers-reduced-motion.
  */
 export function GalleryReel() {
   const revealRef = useReveals<HTMLElement>();
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const firstGroupRef = useRef<HTMLOListElement>(null);
-  const countRef = useRef<HTMLSpanElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
 
-  // Mutable refs for zero-rerender 60fps glide + gentle hover/touch interaction
   const hoverRef = useRef(false);
   const draggingRef = useRef(false);
   const offsetRef = useRef(0);
@@ -29,7 +26,6 @@ export function GalleryReel() {
 
     let lastTime = 0;
     let currentSpeed = 0;
-    let lastCount = -1;
 
     return onFrame((time) => {
       const section = sectionRef.current;
@@ -46,7 +42,7 @@ export function GalleryReel() {
       const loopWidth = group.offsetWidth;
       if (loopWidth <= 0) return;
 
-      const baseSpeed = window.innerWidth >= 768 ? 42 : 34; // px/sec — calm editorial glide
+      const baseSpeed = window.innerWidth >= 768 ? 42 : 34;
       const targetSpeed = hoverRef.current || draggingRef.current ? 0 : baseSpeed;
       currentSpeed += (targetSpeed - currentSpeed) * Math.min(1, dt * 6);
 
@@ -54,25 +50,9 @@ export function GalleryReel() {
       offsetRef.current = ((offsetRef.current % loopWidth) + loopWidth) % loopWidth;
 
       track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
-
-      const ratio = offsetRef.current / loopWidth;
-      if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${Math.max(0.06, ratio)})`;
-      }
-
-      const idx =
-        Math.floor(
-          (((offsetRef.current + loopWidth / (galleryFrames.length * 2)) % loopWidth) / loopWidth) *
-            galleryFrames.length,
-        ) % galleryFrames.length;
-      if (idx !== lastCount && countRef.current) {
-        lastCount = idx;
-        countRef.current.textContent = String(idx + 1).padStart(2, '0');
-      }
     });
   }, [reduced]);
 
-  // Horizontal touch drag that never blocks vertical page scrolling
   useEffect(() => {
     if (reduced) return;
     const track = trackRef.current;
@@ -133,7 +113,7 @@ export function GalleryReel() {
   };
 
   const renderCards = (duplicate: boolean) =>
-    galleryFrames.map((entry, i) => (
+    galleryFrames.map((entry) => (
       <li
         key={`${duplicate ? 'dup-' : ''}${entry.title}`}
         className="w-[72vw] shrink-0 sm:w-[44vw] md:w-[clamp(17.5rem,23vw,22rem)]"
@@ -154,15 +134,12 @@ export function GalleryReel() {
               {entry.tag}
             </span>
           </div>
-          <figcaption className="mt-4 flex gap-3.5">
-            <span className="font-mono text-label text-accent-light tabular-nums">0{i + 1}</span>
-            <span>
-              <span className="block text-[0.95rem] font-semibold tracking-[-0.01em] text-ivory">
-                {entry.title}
-              </span>
-              <span className="mt-1 block text-[0.85rem] leading-relaxed text-mist">
-                {entry.body}
-              </span>
+          <figcaption className="mt-4">
+            <span className="block text-[0.95rem] font-semibold tracking-[-0.01em] text-ivory">
+              {entry.title}
+            </span>
+            <span className="mt-1 block text-[0.85rem] leading-relaxed text-mist">
+              {entry.body}
             </span>
           </figcaption>
         </figure>
@@ -178,49 +155,21 @@ export function GalleryReel() {
       className="relative bg-ink py-16 text-ivory sm:py-20 md:py-28"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between" data-reveal>
-          <div className="max-w-[44rem]">
-            <p className="font-mono text-label text-accent-light uppercase">
-              {galleryIntro.eyebrow}
-            </p>
-            <h2
-              id="galeria-title"
-              className="mt-3 font-sans text-display font-semibold text-ivory"
-            >
-              {galleryIntro.headingBefore}
-              <em className="serif-word text-accent-light">{galleryIntro.headingSerif}</em>
-              {galleryIntro.headingAfter}
-            </h2>
-            <p className="mt-3 max-w-[48ch] text-body text-mist">{galleryIntro.body}</p>
-          </div>
-
-          <div
-            className="flex items-center gap-3.5 font-mono text-label text-mist uppercase"
-            aria-hidden="true"
-          >
-            <span className="tabular-nums">
-              <span ref={countRef} className="text-ivory">
-                01
-              </span>{' '}
-              / 0{galleryFrames.length}
-            </span>
-            <span className="relative h-px w-28 bg-ivory/15 sm:w-36">
-              <span
-                ref={barRef}
-                className="absolute inset-0 origin-left bg-accent-light"
-                style={{transform: 'scaleX(0.16)'}}
-              />
-            </span>
-          </div>
+        <div className="max-w-[46rem]" data-reveal>
+          <p className="font-mono text-label text-accent-light uppercase">{galleryIntro.eyebrow}</p>
+          <h2 id="galeria-title" className="mt-3 font-sans text-display font-semibold text-ivory">
+            {galleryIntro.headingBefore}
+            <em className="serif-word text-accent-light">{galleryIntro.headingSerif}</em>
+            {galleryIntro.headingAfter}
+          </h2>
+          <p className="mt-3 max-w-[48ch] text-body text-mist">{galleryIntro.body}</p>
         </div>
       </div>
 
       {/* Continuous seamless marquee viewport */}
       <div
         className={`relative mt-10 md:mt-12 ${
-          reduced
-            ? 'overflow-x-auto px-4 sm:px-6 md:px-10'
-            : 'overflow-x-clip'
+          reduced ? 'overflow-x-auto px-4 sm:px-6 md:px-10' : 'overflow-x-clip'
         }`}
         onMouseEnter={() => {
           hoverRef.current = true;
@@ -243,18 +192,12 @@ export function GalleryReel() {
         )}
 
         <div ref={trackRef} className="flex w-max will-change-transform">
-          <ol
-            ref={firstGroupRef}
-            className="flex list-none gap-5 pr-5 md:gap-7 md:pr-7"
-          >
+          <ol ref={firstGroupRef} className="flex list-none gap-5 pr-5 md:gap-7 md:pr-7">
             {renderCards(false)}
           </ol>
 
           {!reduced && (
-            <ol
-              aria-hidden="true"
-              className="flex list-none gap-5 pr-5 md:gap-7 md:pr-7"
-            >
+            <ol aria-hidden="true" className="flex list-none gap-5 pr-5 md:gap-7 md:pr-7">
               {renderCards(true)}
             </ol>
           )}

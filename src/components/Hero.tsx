@@ -166,7 +166,6 @@ export function Hero({onOpenBooking}: HeroProps) {
 
       {/* Scroll cue bridging into the dark studio gallery */}
       <div className="mx-auto mt-10 hidden max-w-[1380px] items-center gap-5 px-4 sm:px-6 md:px-10 lg:mt-14 lg:flex">
-        <span className="font-mono text-label text-accent-text uppercase">01 — 06</span>
         <span className="font-mono text-label text-sage-muted uppercase">
           Explore o atendimento na prática
         </span>
