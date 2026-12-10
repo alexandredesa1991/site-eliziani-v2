@@ -68,7 +68,6 @@ export const galleryIntro = {
   headingBefore: 'Olhar técnico, ',
   headingSerif: 'acolhimento',
   headingAfter: ' e nutrição aplicada à vida real.',
-  body: 'Da avaliação antropométrica minuciosa ao plano organizado no aplicativo WebDiet.',
 } as const;
 
 export const galleryFrames: readonly GalleryFrame[] = [
@@ -180,17 +179,17 @@ export const services: readonly ServicePillar[] = [
     ctaLabel: 'Conhecer Planos',
   },
   {
-    id: 'protocolos-mounjaro-menopausa',
+    id: 'protocolos-tirzepatida-semaglutida-menopausa',
     number: '04',
-    title: 'Protocolos: Mounjaro & Menopausa',
+    title: 'Protocolos: Tirzepatida, Semaglutida & Menopausa',
     subtitle: 'Suporte nutricional especializado',
     description:
       'Conduta direcionada para fases e tratamentos que pedem cuidado técnico redobrado com saúde e massa muscular.',
     items: [
-      'Protocolo Mounjaro: suporte nutricional complementar ao acompanhamento médico (preservação de massa magra e manejo de sintomas)',
+      'Tirzepatida e Semaglutida: suporte nutricional complementar ao acompanhamento médico (preservação de massa magra e manejo de sintomas)',
       'Protocolo Menopausa: estratégias para saúde hormonal feminina, energia e composição corporal',
     ],
-    modalGoal: 'Protocolo Mounjaro ou Menopausa',
+    modalGoal: 'Protocolo Tirzepatida / Semaglutida ou Menopausa',
     ctaLabel: 'Saber sobre Protocolos',
   },
   {
@@ -373,7 +372,7 @@ export const scheduling = {
     'Avaliação Nutricional',
     'Consulta Nutricional (Individual, Infantil, 60+, Casal ou Família)',
     'Plano Trimestral (Individual ou Casal)',
-    'Protocolo Mounjaro ou Menopausa',
+    'Protocolo Tirzepatida / Semaglutida ou Menopausa',
     'Acompanhamento Gestacional',
     'Quero tirar dúvidas e escolher o melhor formato',
   ] as const,

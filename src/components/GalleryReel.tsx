@@ -162,7 +162,6 @@ export function GalleryReel() {
             <em className="serif-word text-accent-light">{galleryIntro.headingSerif}</em>
             {galleryIntro.headingAfter}
           </h2>
-          <p className="mt-3 max-w-[48ch] text-body text-mist">{galleryIntro.body}</p>
         </div>
       </div>
 
