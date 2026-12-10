@@ -9,9 +9,10 @@ interface HeroProps {
 }
 
 /**
- * Editorial opening on warm paper (#F2ECE2) with Dra. Eliziani seamlessly
- * integrated into the page canvas — no rectangular photo box, sunlit botanical
- * shadow dissolving naturally into the paper wall.
+ * Seamless paper-integrated Hero: Dra. Eliziani's transparent studio cutout
+ * sits directly on the page's real #F2ECE2 ground while an organic sunlit
+ * olive-branch shadow stretches naturally to the browser's top-right edge —
+ * guaranteeing zero color seam at any screen width.
  */
 export function Hero({onOpenBooking}: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -33,7 +34,7 @@ export function Hero({onOpenBooking}: HeroProps) {
       lastP = p;
 
       if (window.innerWidth >= 1024) {
-        portrait.style.transform = `translate3d(0, ${p * 28}px, 0)`;
+        portrait.style.transform = `translate3d(0, ${p * 26}px, 0)`;
       } else {
         portrait.style.transform = 'none';
       }
@@ -47,7 +48,17 @@ export function Hero({onOpenBooking}: HeroProps) {
       data-stage="light"
       className="relative overflow-hidden bg-paper pt-[4.65rem] pb-12 sm:pt-24 sm:pb-16 lg:pt-24 lg:pb-0"
     >
-      <div className="mx-auto grid max-w-[1380px] gap-4 px-4 sm:gap-6 sm:px-6 md:px-10 lg:min-h-[min(88svh,780px)] lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:gap-y-0">
+      {/* Full-bleed sunlit olive-leaf shadow anchored to the section's real top-right edge */}
+      <img
+        src="./media/leaf-shadow.webp"
+        alt=""
+        aria-hidden="true"
+        width={1024}
+        height={1024}
+        className="pointer-events-none absolute top-0 right-0 z-0 w-[68vw] max-w-[740px] opacity-80 select-none lg:w-[50vw]"
+      />
+
+      <div className="relative z-10 mx-auto grid max-w-[1380px] gap-4 px-4 sm:gap-6 sm:px-6 md:px-10 lg:min-h-[min(88svh,780px)] lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:gap-y-0">
         {/* 1. Eyebrow, headline & subtitle */}
         <div className="lg:col-span-6 lg:row-start-1 lg:self-end lg:pt-12">
           <div className="inline-flex items-center gap-2">
@@ -68,27 +79,26 @@ export function Hero({onOpenBooking}: HeroProps) {
           </p>
         </div>
 
-        {/* 2. Seamless paper-integrated portrait (zero rectangular frame on desktop;
-            clean full 3:4 portrait beside credentials on mobile so nothing is cropped) */}
-        <div className="grid grid-cols-[1.32fr_0.88fr] items-stretch gap-3.5 sm:gap-5 lg:contents">
+        {/* 2. Transparent cutout directly on #F2ECE2 paper — zero color seam anywhere! */}
+        <div className="grid grid-cols-[1.32fr_0.88fr] items-end gap-3.5 sm:gap-5 lg:contents">
           <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-end">
             <div ref={portraitRef} className="relative w-full will-change-transform">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-[20px] bg-paper lg:ml-auto lg:max-w-[580px] lg:rounded-none">
+              <div className="relative flex items-end justify-center lg:ml-auto lg:max-w-[560px]">
                 <img
-                  src="./media/hero-paper.webp"
+                  src="./media/hero-cutout.webp"
                   alt={hero.portrait.alt}
-                  width={864}
-                  height={1152}
+                  width={799}
+                  height={1046}
                   fetchPriority="high"
                   decoding="async"
-                  className="size-full object-cover object-top"
+                  className="h-auto w-full select-none drop-shadow-[0_18px_32px_rgba(43,38,30,0.12)]"
                 />
               </div>
             </div>
           </div>
 
           {/* Mobile-only vertical credential card beside the full portrait */}
-          <div className="flex flex-col justify-between rounded-[20px] border border-sand-line bg-paper-2 p-3.5 sm:p-5 lg:hidden">
+          <div className="flex flex-col justify-between self-stretch rounded-[20px] border border-sand-line bg-paper-2/95 p-3.5 backdrop-blur-xs sm:p-5 lg:hidden">
             <dl className="space-y-3 sm:space-y-4">
               {hero.telemetry.map((item) => (
                 <div
@@ -128,13 +138,12 @@ export function Hero({onOpenBooking}: HeroProps) {
                 e.preventDefault();
                 scrollToHash('#servicos');
               }}
-              className="rounded-full border border-ink/20 bg-paper-2/75 px-4 py-3 text-[0.85rem] font-medium text-ink transition-colors duration-200 hover:border-ink/45 hover:bg-paper-2 sm:px-6 sm:py-3.5 sm:text-[0.9375rem]"
+              className="rounded-full border border-ink/20 bg-paper-2/80 px-4 py-3 text-[0.85rem] font-medium text-ink transition-colors duration-200 hover:border-ink/45 hover:bg-paper-2 sm:px-6 sm:py-3.5 sm:text-[0.9375rem]"
             >
               Ver serviços
             </a>
           </div>
 
-          {/* Desktop horizontal credential strip */}
           <dl className="mt-10 hidden max-w-[36rem] grid-cols-3 gap-6 border-t border-sand-line pt-6 lg:grid">
             {hero.telemetry.map((item) => (
               <div key={item.label}>
