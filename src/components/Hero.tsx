@@ -10,8 +10,9 @@ interface HeroProps {
 
 /**
  * Editorial opening on warm paper ground.
- * Mobile: headline, subtitle, portrait and primary CTA all fit above the fold.
- * Desktop: classic two-column editorial split with subtle scroll-driven depth.
+ * Mobile: headline + full uncropped 2:3 portrait paired beside the credential
+ * column + CTAs all fit cleanly in the first viewport.
+ * Desktop: classic two-column split with subtle scroll-driven portrait depth.
  */
 export function Hero({onOpenBooking}: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -34,8 +35,13 @@ export function Hero({onOpenBooking}: HeroProps) {
       if (Math.abs(p - lastP) < 0.0002) return;
       lastP = p;
 
-      img.style.transform = `translate3d(0, ${p * 24}px, 0) scale(${1 + p * 0.06})`;
-      wrap.style.transform = window.innerWidth >= 1024 ? `translate3d(0, ${p * -14}px, 0)` : 'none';
+      if (window.innerWidth >= 1024) {
+        img.style.transform = `translate3d(0, ${p * 24}px, 0) scale(${1 + p * 0.06})`;
+        wrap.style.transform = `translate3d(0, ${p * -14}px, 0)`;
+      } else {
+        img.style.transform = 'none';
+        wrap.style.transform = 'none';
+      }
     });
   }, [reduced]);
 
@@ -44,7 +50,7 @@ export function Hero({onOpenBooking}: HeroProps) {
       id="top"
       ref={sectionRef}
       data-stage="light"
-      className="relative bg-paper pt-[4.75rem] pb-12 sm:pt-24 sm:pb-16 lg:pt-32 lg:pb-24"
+      className="relative bg-paper pt-[4.65rem] pb-12 sm:pt-24 sm:pb-16 lg:pt-32 lg:pb-24"
     >
       <div className="mx-auto grid max-w-[1380px] gap-4 px-4 sm:gap-6 sm:px-6 md:px-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:gap-y-0">
         {/* 1. Eyebrow, headline & subtitle */}
@@ -56,50 +62,70 @@ export function Hero({onOpenBooking}: HeroProps) {
             </p>
           </div>
 
-          <h1 className="mt-2.5 max-w-[15ch] font-sans text-[1.95rem] leading-[1.02] font-semibold tracking-[-0.03em] text-ink sm:mt-4 sm:text-[2.75rem] lg:mt-5 lg:text-hero">
+          <h1 className="mt-2 max-w-[15ch] font-sans text-[1.9rem] leading-[1.02] font-semibold tracking-[-0.03em] text-ink sm:mt-4 sm:text-[2.75rem] lg:mt-5 lg:text-hero">
             {hero.headlineBefore}
             <em className="serif-word text-accent-text">{hero.headlineSerif}</em>
             {hero.headlineAfter}
           </h1>
 
-          <p className="mt-3 max-w-[46ch] text-[0.925rem] leading-[1.55] text-sage-muted sm:mt-4 sm:text-[1.025rem] lg:mt-6 lg:text-[1.125rem] lg:leading-[1.65]">
+          <p className="mt-2.5 max-w-[46ch] text-[0.9rem] leading-[1.5] text-sage-muted sm:mt-4 sm:text-[1.025rem] lg:mt-6 lg:text-[1.125rem] lg:leading-[1.65]">
             {hero.subtitle}
           </p>
         </div>
 
-        {/* 2. Portrait frame — fits cleanly in first mobile viewport, spans right column on desktop */}
-        <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2">
-          <div
-            ref={portraitWrapRef}
-            className="relative mx-auto w-full max-w-[460px] will-change-transform lg:max-w-none"
-          >
-            <div className="relative h-[32svh] min-h-[215px] max-h-[300px] overflow-hidden rounded-[22px] border border-sand-line bg-sand shadow-[0_20px_50px_rgba(16,27,22,0.10)] sm:h-[38svh] sm:max-h-[360px] lg:aspect-[3/4] lg:h-auto lg:max-h-none lg:rounded-[28px]">
-              <img
-                ref={portraitImgRef}
-                src={hero.portrait.src}
-                alt={hero.portrait.alt}
-                width={682}
-                height={1024}
-                fetchPriority="high"
-                decoding="async"
-                className="size-full object-cover object-[50%_26%] will-change-transform lg:object-top"
-              />
+        {/* 2. Mobile split: full 2:3 portrait (zero crop!) beside vertical credentials.
+            Desktop: portrait occupies the right 5 columns cleanly via display:contents. */}
+        <div className="grid grid-cols-[1.32fr_0.88fr] items-stretch gap-3.5 sm:gap-5 lg:contents">
+          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2">
+            <div ref={portraitWrapRef} className="relative w-full will-change-transform">
+              <div className="relative aspect-[2/3] overflow-hidden rounded-[20px] border border-sand-line bg-sand shadow-[0_18px_44px_rgba(16,27,22,0.10)] lg:aspect-[3/4] lg:rounded-[28px]">
+                <img
+                  ref={portraitImgRef}
+                  src={hero.portrait.src}
+                  alt={hero.portrait.alt}
+                  width={682}
+                  height={1024}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="size-full object-cover object-top will-change-transform"
+                />
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-36 bg-gradient-to-t from-ink/60 via-ink/15 to-transparent lg:block" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-36 bg-gradient-to-t from-ink/60 via-ink/15 to-transparent lg:block" />
 
-              <div className="absolute inset-x-4 bottom-4 hidden rounded-[20px] border border-ivory/15 bg-ink/82 p-4 text-ivory backdrop-blur-md lg:block">
-                <p className="font-mono text-[0.625rem] tracking-[0.14em] text-accent-light uppercase">
-                  {hero.portrait.captionTitle}
-                </p>
-                <p className="mt-1 text-[0.85rem] leading-snug text-ivory/85">
-                  {hero.portrait.captionBody}
-                </p>
+                <div className="absolute inset-x-4 bottom-4 hidden rounded-[20px] border border-ivory/15 bg-ink/82 p-4 text-ivory backdrop-blur-md lg:block">
+                  <p className="font-mono text-[0.625rem] tracking-[0.14em] text-accent-light uppercase">
+                    {hero.portrait.captionTitle}
+                  </p>
+                  <p className="mt-1 text-[0.85rem] leading-snug text-ivory/85">
+                    {hero.portrait.captionBody}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
+
+          {/* Mobile-only vertical credential card beside the full 2:3 portrait */}
+          <div className="flex flex-col justify-between rounded-[20px] border border-sand-line bg-paper-2 p-3.5 sm:p-5 lg:hidden">
+            <dl className="space-y-3 sm:space-y-4">
+              {hero.telemetry.map((item) => (
+                <div key={item.label} className="border-b border-sand-line/70 pb-2.5 last:border-b-0 last:pb-0">
+                  <dt className="font-mono text-[0.58rem] tracking-[0.1em] text-accent-text uppercase sm:text-[0.65rem]">
+                    {item.label}
+                  </dt>
+                  <dd className="mt-0.5 text-[0.82rem] leading-tight font-semibold text-ink tabular-nums sm:text-[0.95rem]">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <p className="mt-3 border-t border-sand-line/70 pt-2.5 text-[0.72rem] leading-snug text-sage-muted sm:text-[0.8rem]">
+              {hero.portrait.captionTitle}
+            </p>
+          </div>
         </div>
 
-        {/* 3. CTAs & credential strip */}
+        {/* 3. CTAs (+ desktop horizontal credential strip) */}
         <div className="lg:col-span-7 lg:row-start-2 lg:self-start">
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 lg:mt-8">
             <button
@@ -122,13 +148,14 @@ export function Hero({onOpenBooking}: HeroProps) {
             </a>
           </div>
 
-          <dl className="mt-5 grid max-w-[36rem] grid-cols-3 gap-3 border-t border-sand-line pt-4 sm:mt-7 sm:gap-6 sm:pt-5 lg:mt-10 lg:pt-6">
+          {/* Desktop horizontal credential strip */}
+          <dl className="mt-10 hidden max-w-[36rem] grid-cols-3 gap-6 border-t border-sand-line pt-6 lg:grid">
             {hero.telemetry.map((item) => (
               <div key={item.label}>
-                <dt className="font-mono text-[0.6rem] tracking-[0.1em] text-sage-muted uppercase sm:text-[0.65rem] sm:tracking-[0.12em]">
+                <dt className="font-mono text-[0.65rem] tracking-[0.12em] text-sage-muted uppercase">
                   {item.label}
                 </dt>
-                <dd className="mt-0.5 text-[0.8125rem] font-semibold text-ink tabular-nums sm:mt-1 sm:text-[0.95rem]">
+                <dd className="mt-1 text-[0.95rem] font-semibold text-ink tabular-nums">
                   {item.value}
                 </dd>
               </div>
