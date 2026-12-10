@@ -35,11 +35,11 @@ export const navLinks = [
 
 export const hero = {
   eyebrow: 'Presencial em Nova Venécia - ES · Online',
-  headlineBefore: 'Nutrição individualizada, sem ',
-  headlineSerif: 'terrorismo',
-  headlineAfter: ' nutricional.',
+  headlineBefore: 'Nutrição individualizada, feita para a sua ',
+  headlineSerif: 'rotina',
+  headlineAfter: ' real.',
   subtitle:
-    'Planos alimentares reais e baseados em ciência, pensados para a sua rotina, sua fase de vida e seus objetivos.',
+    'Planos alimentares baseados em ciência, pensados para os seus horários, sua fase de vida e seus objetivos.',
   primaryCta: 'Agendar minha consulta',
   secondaryCta: 'Ver como funciona',
   portrait: {
