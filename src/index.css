@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Palette — hybrid warm paper + dark forest ink + single terracotta accent */
+  --color-paper: #F2ECE2;
+  --color-paper-2: #FBF8F3;
+  --color-sand: #E8DFD1;
+  --color-sand-line: #D6CAB8;
+
+  --color-ink: #101B16;
+  --color-ink-2: #17251F;
+  --color-ink-line: #263A31;
+
+  --color-sage: #2F4B3E;
+  --color-sage-muted: #52645B;
+  --color-mist: #A7B5AD;
+  --color-ivory: #F5F0E8;
+
+  /* One accent hue (terracotta) adjusted only for light/dark WCAG AA legibility */
+  --color-accent: #C26B3B;
+  --color-accent-light: #E09164;
+  --color-accent-text: #964A20;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid house-style type scale */
+  --text-hero: clamp(2.65rem, 6.4vw, 5.25rem);
+  --text-hero--line-height: 0.96;
+  --text-hero--letter-spacing: -0.03em;
+
+  --text-display: clamp(2rem, 4.4vw, 3.65rem);
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -0.025em;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.14em;
+
+  --text-body: clamp(0.95rem, 1.05vw, 1.05rem);
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: -0.01em;
+
+  /* House motion curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swap: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+/* First rule sets ground on html/body so nothing flashes white before paint */
+html,
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Safe viewport height that won't resize mid-scroll on mobile browser bars */
+.h-screen-s {
+  height: 100svh;
+}
+
+.min-h-screen-s {
+  min-height: 100svh;
+}
+
+/* The one serif word inside a sans headline */
+.serif-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 1.08em;
+}
+
+/* Quiet reveals: always visible without JS, only hidden once .js is on <html> */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Step transition inside the pinned journey stage */
+@keyframes leg-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-leg-in {
+  animation: leg-in 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+/* Accessible visible focus */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-leg-in {
+    animation: none;
+  }
+}
