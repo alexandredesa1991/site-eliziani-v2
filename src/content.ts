@@ -68,7 +68,7 @@ export const galleryIntro = {
   headingBefore: 'Olhar técnico, ',
   headingSerif: 'acolhimento',
   headingAfter: ' e nutrição aplicada à vida real.',
-  body: 'Seis registros reais do atendimento — da avaliação antropométrica minuciosa ao plano organizado no aplicativo WebDiet.',
+  body: 'Da avaliação antropométrica minuciosa ao plano organizado no aplicativo WebDiet.',
 } as const;
 
 export const galleryFrames: readonly GalleryFrame[] = [
