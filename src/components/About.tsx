@@ -10,7 +10,7 @@ export function About() {
       id="sobre"
       data-stage="light"
       aria-labelledby="sobre-title"
-      className="relative bg-sand py-20 sm:py-24 md:py-32"
+      className="relative bg-paper py-20 sm:py-24 md:py-32"
     >
       <div className="mx-auto grid max-w-[1380px] items-center gap-12 px-4 sm:px-6 md:px-10 lg:grid-cols-12">
         <div className="lg:col-span-5" data-reveal>

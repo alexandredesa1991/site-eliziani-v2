@@ -9,15 +9,13 @@ interface HeroProps {
 }
 
 /**
- * Editorial opening on warm paper ground.
- * Mobile: headline + full uncropped 2:3 portrait paired beside the credential
- * column + CTAs all fit cleanly in the first viewport.
- * Desktop: classic two-column split with subtle scroll-driven portrait depth.
+ * Editorial opening on warm paper (#F2ECE2) with Dra. Eliziani seamlessly
+ * integrated into the page canvas — no rectangular photo box, sunlit botanical
+ * shadow dissolving naturally into the paper wall.
  */
 export function Hero({onOpenBooking}: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const portraitImgRef = useRef<HTMLImageElement>(null);
-  const portraitWrapRef = useRef<HTMLDivElement>(null);
+  const portraitRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -25,9 +23,8 @@ export function Hero({onOpenBooking}: HeroProps) {
     let lastP = -1;
     return onFrame(() => {
       const el = sectionRef.current;
-      const img = portraitImgRef.current;
-      const wrap = portraitWrapRef.current;
-      if (!el || !img || !wrap) return;
+      const portrait = portraitRef.current;
+      if (!el || !portrait) return;
       const rect = el.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) return;
 
@@ -36,11 +33,9 @@ export function Hero({onOpenBooking}: HeroProps) {
       lastP = p;
 
       if (window.innerWidth >= 1024) {
-        img.style.transform = `translate3d(0, ${p * 24}px, 0) scale(${1 + p * 0.06})`;
-        wrap.style.transform = `translate3d(0, ${p * -14}px, 0)`;
+        portrait.style.transform = `translate3d(0, ${p * 28}px, 0)`;
       } else {
-        img.style.transform = 'none';
-        wrap.style.transform = 'none';
+        portrait.style.transform = 'none';
       }
     });
   }, [reduced]);
@@ -50,11 +45,11 @@ export function Hero({onOpenBooking}: HeroProps) {
       id="top"
       ref={sectionRef}
       data-stage="light"
-      className="relative bg-paper pt-[4.65rem] pb-12 sm:pt-24 sm:pb-16 lg:pt-32 lg:pb-24"
+      className="relative overflow-hidden bg-paper pt-[4.65rem] pb-12 sm:pt-24 sm:pb-16 lg:pt-24 lg:pb-0"
     >
-      <div className="mx-auto grid max-w-[1380px] gap-4 px-4 sm:gap-6 sm:px-6 md:px-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:gap-y-0">
+      <div className="mx-auto grid max-w-[1380px] gap-4 px-4 sm:gap-6 sm:px-6 md:px-10 lg:min-h-[min(88svh,780px)] lg:grid-cols-12 lg:items-end lg:gap-x-10 lg:gap-y-0">
         {/* 1. Eyebrow, headline & subtitle */}
-        <div className="lg:col-span-7 lg:row-start-1 lg:self-end">
+        <div className="lg:col-span-6 lg:row-start-1 lg:self-end lg:pt-12">
           <div className="inline-flex items-center gap-2">
             <span className="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
             <p className="font-mono text-[0.625rem] tracking-[0.12em] text-accent-text uppercase sm:text-label">
@@ -73,42 +68,33 @@ export function Hero({onOpenBooking}: HeroProps) {
           </p>
         </div>
 
-        {/* 2. Mobile split: full 2:3 portrait (zero crop!) beside vertical credentials.
-            Desktop: portrait occupies the right 5 columns cleanly via display:contents. */}
+        {/* 2. Seamless paper-integrated portrait (zero rectangular frame on desktop;
+            clean full 3:4 portrait beside credentials on mobile so nothing is cropped) */}
         <div className="grid grid-cols-[1.32fr_0.88fr] items-stretch gap-3.5 sm:gap-5 lg:contents">
-          <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2">
-            <div ref={portraitWrapRef} className="relative w-full will-change-transform">
-              <div className="relative aspect-[2/3] overflow-hidden rounded-[20px] border border-sand-line bg-sand shadow-[0_18px_44px_rgba(16,27,22,0.10)] lg:aspect-[3/4] lg:rounded-[28px]">
+          <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2 lg:self-end">
+            <div ref={portraitRef} className="relative w-full will-change-transform">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-[20px] bg-paper lg:ml-auto lg:max-w-[580px] lg:rounded-none">
                 <img
-                  ref={portraitImgRef}
-                  src={hero.portrait.src}
+                  src="./media/hero-paper.webp"
                   alt={hero.portrait.alt}
-                  width={682}
-                  height={1024}
+                  width={864}
+                  height={1152}
                   fetchPriority="high"
                   decoding="async"
-                  className="size-full object-cover object-top will-change-transform"
+                  className="size-full object-cover object-top"
                 />
-
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-36 bg-gradient-to-t from-ink/60 via-ink/15 to-transparent lg:block" />
-
-                <div className="absolute inset-x-4 bottom-4 hidden rounded-[20px] border border-ivory/15 bg-ink/82 p-4 text-ivory backdrop-blur-md lg:block">
-                  <p className="font-mono text-[0.625rem] tracking-[0.14em] text-accent-light uppercase">
-                    {hero.portrait.captionTitle}
-                  </p>
-                  <p className="mt-1 text-[0.85rem] leading-snug text-ivory/85">
-                    {hero.portrait.captionBody}
-                  </p>
-                </div>
               </div>
             </div>
           </div>
 
-          {/* Mobile-only vertical credential card beside the full 2:3 portrait */}
+          {/* Mobile-only vertical credential card beside the full portrait */}
           <div className="flex flex-col justify-between rounded-[20px] border border-sand-line bg-paper-2 p-3.5 sm:p-5 lg:hidden">
             <dl className="space-y-3 sm:space-y-4">
               {hero.telemetry.map((item) => (
-                <div key={item.label} className="border-b border-sand-line/70 pb-2.5 last:border-b-0 last:pb-0">
+                <div
+                  key={item.label}
+                  className="border-b border-sand-line/70 pb-2.5 last:border-b-0 last:pb-0"
+                >
                   <dt className="font-mono text-[0.58rem] tracking-[0.1em] text-accent-text uppercase sm:text-[0.65rem]">
                     {item.label}
                   </dt>
@@ -125,8 +111,8 @@ export function Hero({onOpenBooking}: HeroProps) {
           </div>
         </div>
 
-        {/* 3. CTAs (+ desktop horizontal credential strip) */}
-        <div className="lg:col-span-7 lg:row-start-2 lg:self-start">
+        {/* 3. CTAs & desktop credential strip */}
+        <div className="lg:col-span-6 lg:row-start-2 lg:self-start lg:pb-14">
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 lg:mt-8">
             <button
               type="button"
@@ -161,15 +147,11 @@ export function Hero({onOpenBooking}: HeroProps) {
               </div>
             ))}
           </dl>
-        </div>
-      </div>
 
-      {/* Scroll cue bridging into the dark studio gallery */}
-      <div className="mx-auto mt-10 hidden max-w-[1380px] items-center gap-5 px-4 sm:px-6 md:px-10 lg:mt-14 lg:flex">
-        <span className="font-mono text-label text-sage-muted uppercase">
-          Explore o atendimento na prática
-        </span>
-        <span className="h-px flex-1 bg-sand-line" aria-hidden="true" />
+          <p className="mt-5 hidden font-mono text-[0.65rem] tracking-[0.12em] text-sage-muted uppercase lg:block">
+            {hero.portrait.captionTitle}
+          </p>
+        </div>
       </div>
     </section>
   );
