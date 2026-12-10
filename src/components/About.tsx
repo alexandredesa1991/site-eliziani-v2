@@ -10,33 +10,23 @@ export function About() {
       id="sobre"
       data-stage="light"
       aria-labelledby="sobre-title"
-      className="relative overflow-hidden bg-sand pt-20 pb-0 sm:pt-24 lg:pt-28"
+      className="relative overflow-hidden bg-sand pt-20 pb-0 sm:pt-24 lg:pt-24"
     >
-      {/* Sunlit olive-leaf shadow entering organically from top-left behind Dra. Eliziani */}
-      <img
-        src="./media/leaf-shadow.webp"
-        alt=""
-        aria-hidden="true"
-        width={1024}
-        height={1024}
-        className="pointer-events-none absolute top-0 left-0 z-0 w-[68vw] max-w-[660px] -scale-x-100 opacity-75 select-none lg:w-[44vw]"
-      />
-
-      <div className="relative z-10 mx-auto grid max-w-[1380px] items-end gap-10 px-4 sm:px-6 md:px-10 lg:grid-cols-12 lg:gap-12">
-        {/* Seamless cutout portrait anchored cleanly to the section baseline */}
+      <div className="relative z-10 mx-auto grid max-w-[1380px] items-end gap-8 px-4 sm:px-6 md:px-10 lg:grid-cols-12 lg:gap-10">
+        {/* Natural photographic sand-lit portrait — zero chroma-key edges, seamless blend */}
         <div className="order-2 flex justify-center lg:order-1 lg:col-span-5" data-reveal>
           <img
-            src="./media/sobre-cutout.webp"
+            src="./media/sobre-sand.webp"
             alt={about.alt}
-            width={837}
-            height={1122}
+            width={1152}
+            height={864}
             loading="lazy"
             decoding="async"
-            className="h-auto w-full max-w-[380px] select-none drop-shadow-[0_18px_32px_rgba(43,38,30,0.13)] lg:max-w-[490px]"
+            className="h-auto w-[112%] max-w-[520px] select-none lg:w-[138%] lg:max-w-none lg:-ml-[16%]"
           />
         </div>
 
-        <div className="order-1 pb-2 lg:order-2 lg:col-span-7 lg:self-center lg:pb-24" data-reveal>
+        <div className="relative z-20 order-1 pb-2 lg:order-2 lg:col-span-7 lg:self-center lg:pb-24" data-reveal>
           <p className="font-mono text-label text-accent-text uppercase">{about.eyebrow}</p>
           <h2
             id="sobre-title"
@@ -59,7 +49,7 @@ export function About() {
 
           <dl className="mt-8 grid gap-4 border-t border-sand-line pt-7 sm:grid-cols-2">
             {about.credentials.map((cred) => (
-              <div key={cred.label} className="rounded-[18px] bg-paper/80 p-4 backdrop-blur-xs">
+              <div key={cred.label} className="rounded-[18px] bg-paper/80 p-4">
                 <dt className="font-mono text-[0.65rem] tracking-[0.12em] text-accent-text uppercase">
                   {cred.label}
                 </dt>

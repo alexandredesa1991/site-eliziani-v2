@@ -18,21 +18,12 @@ export function Modalities({onSelectModality}: ModalitiesProps) {
       className="relative bg-paper py-20 sm:py-24 md:py-32"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 md:px-10">
-        {/* WebDiet editorial spotlight — seamless cutout + sunlit leaf shadow */}
+        {/* WebDiet editorial spotlight — natural photographic paper blend */}
         <div
           data-reveal
           className="relative grid overflow-hidden rounded-[28px] border border-sand-line bg-paper-2 md:grid-cols-12"
         >
-          <img
-            src="./media/leaf-shadow.webp"
-            alt=""
-            aria-hidden="true"
-            width={1024}
-            height={1024}
-            className="pointer-events-none absolute top-0 right-0 z-0 w-[75%] max-w-[540px] opacity-70 select-none md:w-[46%]"
-          />
-
-          <div className="relative z-10 flex flex-col justify-center p-7 sm:p-10 md:col-span-7 md:p-12">
+          <div className="relative z-10 flex flex-col justify-center p-7 sm:p-10 md:col-span-6 md:p-12">
             <p className="font-mono text-label text-accent-text uppercase">
               {webDietSpotlight.eyebrow}
             </p>
@@ -55,15 +46,15 @@ export function Modalities({onSelectModality}: ModalitiesProps) {
             </ul>
           </div>
 
-          <div className="relative z-10 flex items-end justify-center px-6 pt-4 md:col-span-5 md:px-4 md:pt-8">
+          <div className="relative flex items-end justify-center overflow-hidden md:col-span-6">
             <img
-              src="./media/webdiet-cutout.webp"
+              src="./media/webdiet-paper.webp"
               alt={webDietSpotlight.alt}
-              width={742}
-              height={995}
+              width={1152}
+              height={864}
               loading="lazy"
               decoding="async"
-              className="h-auto w-full max-w-[340px] select-none drop-shadow-[0_16px_28px_rgba(43,38,30,0.14)] md:max-w-[400px]"
+              className="aspect-[4/3] w-full object-cover object-center select-none md:aspect-auto md:h-full md:w-[116%] md:max-w-none md:object-cover"
             />
           </div>
         </div>
