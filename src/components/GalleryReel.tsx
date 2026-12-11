@@ -116,26 +116,26 @@ export function GalleryReel() {
     galleryFrames.map((entry) => (
       <li
         key={`${duplicate ? 'dup-' : ''}${entry.title}`}
-        className="w-[72vw] shrink-0 sm:w-[44vw] md:w-[clamp(17.5rem,23vw,22rem)]"
+        className="w-[74vw] shrink-0 sm:w-[46vw] md:w-[clamp(18.5rem,24vw,23rem)]"
       >
         <figure>
-          <div className="relative aspect-[3/4] overflow-hidden rounded-[12px] border border-ivory/10 bg-ink-2">
+          <div className="relative aspect-[3/4] overflow-hidden bg-ink">
             <img
               src={entry.image}
               alt={duplicate ? '' : entry.alt}
-              width={682}
-              height={1024}
+              width={864}
+              height={1152}
               loading="lazy"
               decoding="async"
               draggable={false}
-              className="size-full object-cover object-[50%_18%] transition-transform duration-500 hover:scale-[1.03] select-none"
+              className="size-full object-cover object-top transition-transform duration-500 hover:scale-[1.03] select-none"
             />
-            <span className="absolute top-3 left-3 rounded-[4px] bg-ink/80 px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.14em] text-ivory uppercase backdrop-blur-sm">
+          </div>
+          <figcaption className="mt-3 px-2">
+            <span className="block font-mono text-[0.625rem] tracking-[0.14em] text-accent-light uppercase">
               {entry.tag}
             </span>
-          </div>
-          <figcaption className="mt-4">
-            <span className="block text-[0.95rem] font-semibold tracking-[-0.01em] text-ivory">
+            <span className="mt-1.5 block text-[1rem] font-semibold tracking-[-0.01em] text-ivory">
               {entry.title}
             </span>
             <span className="mt-1 block text-[0.85rem] leading-relaxed text-mist">
