@@ -22,7 +22,7 @@ export function About() {
             height={864}
             loading="lazy"
             decoding="async"
-            className="pointer-events-none h-auto w-[124%] max-w-[540px] select-none lg:w-[168%] lg:max-w-none lg:-ml-[14%] xl:w-[176%] xl:-ml-[16%]"
+            className="pointer-events-none h-auto w-[128%] max-w-[540px] select-none lg:w-[200%] lg:max-w-none lg:-ml-[12%] xl:w-[216%] xl:-ml-[14%]"
           />
         </div>
 
