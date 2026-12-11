@@ -81,7 +81,7 @@ export function Hero({onOpenBooking}: HeroProps) {
                   height={864}
                   fetchPriority="high"
                   decoding="async"
-                  className="size-full object-cover object-[50%_18%] select-none lg:h-auto lg:w-[132%] lg:max-w-none lg:-ml-[16%] lg:object-contain"
+                  className="pointer-events-none size-full object-cover object-[50%_18%] select-none lg:h-auto lg:w-[164%] lg:max-w-none lg:-ml-[30%] lg:object-contain xl:w-[174%] xl:-ml-[34%]"
                 />
               </div>
             </div>
