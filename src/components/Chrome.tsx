@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
-import {buildWhatsAppUrl, ethics, navLinks, professional} from '../content';
+import {buildWhatsAppUrl, ethics, navLinks, professional, seoGuides} from '../content';
 import {useFitText} from '../hooks/useFitText';
 import {onFrame, scrollToHash} from '../lib/scroll';
 
@@ -170,7 +170,7 @@ export function Footer() {
               rel="noreferrer"
               className="mt-3 inline-flex items-center gap-1.5 font-mono text-label text-accent-light uppercase underline-offset-4 hover:underline"
             >
-              Ver no Google Maps ↗
+              Ver perfil e avaliações no Google ↗
             </a>
           </div>
 
@@ -201,6 +201,25 @@ export function Footer() {
             </ul>
           </div>
         </div>
+
+        <nav
+          aria-label="Guias e especialidades"
+          className="mt-10 border-t border-ink-line pt-7"
+        >
+          <p className="font-mono text-label text-mist uppercase">Guias &amp; Especialidades</p>
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-[0.875rem]">
+            {seoGuides.map((guide) => (
+              <li key={guide.href}>
+                <a
+                  href={guide.href}
+                  className="text-ivory/85 transition-colors hover:text-accent-light"
+                >
+                  {guide.label} →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Measured edge-to-edge closing wordmark (SELENE signature move) */}
         <div className="mt-14 w-full overflow-hidden border-t border-ink-line pt-8" aria-hidden="true">

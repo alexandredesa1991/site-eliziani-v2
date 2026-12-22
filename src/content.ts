@@ -13,8 +13,7 @@ export const professional = {
   city: 'Nova Venécia - ES',
   address: 'R. Guaracy, 135 — Beira Rio, Nova Venécia - ES, 29830-000',
   addressReference: 'Studio Ariadine Ribeiro, próximo ao Cidade Hotel',
-  mapsUrl:
-    'https://www.google.com/maps/place/Studio+Ariadine+Ribeiro+Beauty/@-18.7093415,-40.3958892,70m/data=!3m1!1e3!4m6!3m5!1s0xb5db75fc055f6b:0x6ba56d8df8caf8b5!8m2!3d-18.7092552!4d-40.3957253!16s%2Fg%2F11lnn9xkmq?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D',
+  mapsUrl: 'https://maps.app.goo.gl/c7UwNzzox8orm9gu9',
   scheduleNote: 'Atendimento mediante agendamento prévio',
   whatsappNumber: '5527997757163',
   whatsappDisplay: '(27) 99775-7163',
@@ -23,6 +22,14 @@ export const professional = {
   floatingMessage:
     'Olá! Vim pelo site da Dra. Eliziani de Andrade Ferreira de Sá e gostaria de consultar informações e disponibilidade de agendamento.',
 } as const;
+
+export const seoGuides = [
+  {label: 'Nutricionista em Nova Venécia - ES', href: '/nutricionista-nova-venecia/'},
+  {label: 'Suporte Nutricional: Tirzepatida & Semaglutida', href: '/suporte-nutricional-tirzepatida-semaglutida/'},
+  {label: 'Nutrição na Menopausa & Saúde da Mulher', href: '/nutricao-menopausa-saude-da-mulher/'},
+  {label: 'Acompanhamento Gestacional', href: '/acompanhamento-gestacional/'},
+  {label: 'Nutricionista Online (Teleconsulta)', href: '/nutricionista-online-es/'},
+] as const;
 
 export const navLinks = [
   {label: 'Na prática', href: '#galeria'},
