@@ -7,6 +7,7 @@ const outDir = resolve(rootDir, 'dist/links');
 const SITE_URL = 'https://nutrilizi.com.br';
 const CANONICAL = `${SITE_URL}/links/`;
 const MAPS_URL = 'https://maps.app.goo.gl/c7UwNzzox8orm9gu9';
+const REVIEW_URL = 'https://g.page/r/CcI7SNbXkdCsEBM/review';
 const INSTAGRAM_URL = 'https://instagram.com/nutrilizi_';
 const WHATSAPP_NUMBER = '5527997757163';
 const GA_ID = 'G-EZB0KQY2LS';
@@ -470,15 +471,28 @@ const html = `<!doctype html>
         <p class="google-addr">
           R. Guaracy, 135 — Beira Rio, Nova Venécia - ES (próximo ao Cidade Hotel).
         </p>
-        <a
-          class="google-btn"
-          href="${MAPS_URL}"
-          target="_blank"
-          rel="noreferrer"
-          data-track="google_maps_e_avaliacoes"
-        >
-          Ver no Google Maps &amp; Avaliações ↗
-        </a>
+        <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px;">
+          <a
+            class="google-btn"
+            style="margin-top: 0;"
+            href="${MAPS_URL}"
+            target="_blank"
+            rel="noreferrer"
+            data-track="google_maps_como_chegar"
+          >
+            Como chegar no Maps ↗
+          </a>
+          <a
+            class="google-btn"
+            style="margin-top: 0; border-color: rgba(246, 195, 68, 0.5); color: #F6C344;"
+            href="${REVIEW_URL}"
+            target="_blank"
+            rel="noreferrer"
+            data-track="google_deixar_avaliacao"
+          >
+            Deixar avaliação ★
+          </a>
+        </div>
       </section>
 
       <footer class="foot">
