@@ -1,5 +1,5 @@
 import {useEffect, useState, type FormEvent} from 'react';
-import {buildWhatsAppUrl, ethics, professional, scheduling} from '../content';
+import {buildWhatsAppUrl, ethics, professional, scheduling, trackEvent} from '../content';
 import {pauseScroll} from '../lib/scroll';
 
 export interface BookingModalState {
@@ -39,6 +39,12 @@ export function BookingModal({state, onClose}: BookingModalProps) {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    trackEvent('whatsapp_booking_submit', {
+      event_category: 'lead',
+      source: 'booking_modal',
+      service_goal: goal,
+      modality,
+    });
     const url = buildWhatsAppUrl({name, goal, modality, shift});
     window.open(url, '_blank', 'noopener,noreferrer');
     onClose();

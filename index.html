@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NS96GKQ5"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('wa.me/') !== -1) {
+          gtag('event', 'whatsapp_click', {event_category: 'lead', link_url: href, page_path: location.pathname});
+        } else if (href.indexOf('maps.app.goo.gl') !== -1) {
+          gtag('event', 'google_maps_click', {event_category: 'engagement', link_url: href, page_path: location.pathname});
+        }
+      });
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F2ECE2" />

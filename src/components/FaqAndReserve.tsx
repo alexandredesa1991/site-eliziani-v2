@@ -1,5 +1,5 @@
 import {useState, type FormEvent} from 'react';
-import {buildWhatsAppUrl, ethics, faqSection, scheduling} from '../content';
+import {buildWhatsAppUrl, ethics, faqSection, scheduling, trackEvent} from '../content';
 import {useReveals} from '../hooks/useReveals';
 
 export function FaqAndReserve() {
@@ -13,6 +13,12 @@ export function FaqAndReserve() {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    trackEvent('whatsapp_booking_submit', {
+      event_category: 'lead',
+      source: 'reserve_section',
+      service_goal: goal,
+      modality,
+    });
     const url = buildWhatsAppUrl({name, goal, modality, shift});
     window.open(url, '_blank', 'noopener,noreferrer');
   };
