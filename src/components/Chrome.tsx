@@ -1,6 +1,5 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {buildWhatsAppUrl, ethics, navLinks, professional, seoGuides} from '../content';
-import {useFitText} from '../hooks/useFitText';
 import {onFrame, scrollToHash} from '../lib/scroll';
 
 interface HeaderProps {
@@ -60,11 +59,24 @@ export function Header({onOpenBooking}: HeaderProps) {
         <a
           href="#top"
           onClick={(e) => handleNav(e, '#top')}
-          className="inline-flex items-center gap-3 rounded-full border border-transparent px-3 py-1.5 backdrop-blur-md transition-all duration-300 group-data-[dark=true]:bg-ink/70 group-data-[dark=true]:text-ivory group-data-[dark=false]:bg-paper/80 group-data-[dark=false]:text-ink group-data-[scrolled=true]:border-sand-line/70 group-data-[dark=true]:group-data-[scrolled=true]:border-ink-line"
+          className="inline-flex items-center gap-2.5 rounded-full border border-transparent px-3 py-1.5 backdrop-blur-md transition-all duration-300 group-data-[dark=true]:bg-ink/70 group-data-[dark=true]:text-ivory group-data-[dark=false]:bg-paper/80 group-data-[dark=false]:text-ink group-data-[scrolled=true]:border-sand-line/70 group-data-[dark=true]:group-data-[scrolled=true]:border-ink-line"
         >
-          <span className="flex size-7 items-center justify-center rounded-full bg-sage font-serif text-[0.95rem] italic text-ivory">
-            {professional.initials}
-          </span>
+          <img
+            src="./media/logo-mark-dark.png"
+            alt=""
+            width={183}
+            height={128}
+            aria-hidden="true"
+            className="h-7 w-auto object-contain group-data-[dark=true]:hidden"
+          />
+          <img
+            src="./media/logo-mark-light.png"
+            alt=""
+            width={183}
+            height={128}
+            aria-hidden="true"
+            className="hidden h-7 w-auto object-contain group-data-[dark=true]:block"
+          />
           <span className="text-[0.875rem] font-semibold tracking-[-0.02em]">
             {professional.shortName}
           </span>
@@ -144,8 +156,6 @@ export function Header({onOpenBooking}: HeaderProps) {
 }
 
 export function Footer() {
-  const wordmarkRef = useFitText<HTMLSpanElement>();
-
   return (
     <footer data-stage="dark" className="relative overflow-hidden bg-ink text-ivory">
       <div className="mx-auto max-w-[1380px] border-t border-ink-line px-4 pt-14 pb-20 sm:px-6 md:px-10 md:pt-18 md:pb-16">
@@ -221,17 +231,20 @@ export function Footer() {
           </ul>
         </nav>
 
-        {/* Measured edge-to-edge closing wordmark (SELENE signature move) */}
-        <div className="mt-14 w-full overflow-hidden border-t border-ink-line pt-8" aria-hidden="true">
-          <span
-            ref={wordmarkRef}
-            className="inline-block whitespace-nowrap font-sans font-semibold leading-[0.86] tracking-[-0.04em] text-ivory/92 select-none"
-          >
-            {professional.wordmark}
-          </span>
+        {/* Official brand signature */}
+        <div className="mt-12 flex items-center justify-center border-t border-ink-line py-10 md:py-12">
+          <img
+            src="./media/logo-full-light.png"
+            alt="Logotipo oficial Dra. Eliziani Andrade — Nutricionista"
+            width={741}
+            height={420}
+            loading="lazy"
+            decoding="async"
+            className="h-24 w-auto object-contain opacity-95 select-none sm:h-28 md:h-32"
+          />
         </div>
 
-        <div className="mt-8 grid gap-4 border-t border-ink-line pt-6 text-[0.78rem] leading-relaxed text-mist/80 md:grid-cols-2">
+        <div className="grid gap-4 border-t border-ink-line pt-6 text-[0.78rem] leading-relaxed text-mist/80 md:grid-cols-2">
           <p>{ethics.cfn}</p>
           <p>{ethics.lgpd}</p>
         </div>

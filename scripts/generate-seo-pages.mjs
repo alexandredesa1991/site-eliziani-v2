@@ -835,7 +835,7 @@ function renderPage(page) {
     <header class="topbar">
       <div class="wrap topbar-inner">
         <a class="brand" href="/">
-          <span class="brand-mark">EA</span>
+          <img src="/media/logo-mark-dark.png" alt="" width="183" height="128" style="height: 28px; width: auto; display: block;" />
           <span>Eliziani Andrade</span>
         </a>
         <div class="top-actions">
